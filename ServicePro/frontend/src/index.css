@@ -1,0 +1,107 @@
+/* index.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================= */
+/* 🌍 CSS VARIABLES (DESIGN TOKENS) */
+/* ============================= */
+:root {
+  /* Colors */
+  --background: 0 0% 100%;
+  --foreground: 222 47% 11%;
+
+  --primary: 221 83% 53%;
+  --primary-foreground: 210 40% 98%;
+
+  --secondary: 210 40% 96%;
+  --secondary-foreground: 222 47% 11%;
+
+  --muted: 210 40% 96%;
+  --muted-foreground: 215 16% 47%;
+
+  --accent: 262 83% 58%;
+  --accent-foreground: 210 40% 98%;
+
+  --destructive: 0 84% 60%;
+  --border: 214 32% 91%;
+  --input: 214 32% 91%;
+  --ring: 221 83% 53%;
+
+  /* Radius */
+  --radius: 0.75rem;
+
+  /* Layout */
+  --sidebar-width: 260px;
+  --topbar-height: 64px;
+}
+
+/* 🌙 Dark Mode */
+.dark {
+  --background: 222 47% 11%;
+  --foreground: 210 40% 98%;
+
+  --secondary: 217 33% 17%;
+  --muted: 217 33% 17%;
+
+  --border: 217 33% 17%;
+  --input: 217 33% 17%;
+}
+
+/* ============================= */
+/* 🧱 BASE STYLES */
+/* ============================= */
+* {
+  @apply border-border;
+}
+
+body {
+  @apply bg-background text-foreground antialiased;
+  font-feature-settings: "rlig" 1, "calt" 1;
+}
+
+/* Scrollbar (clean SaaS look) */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.4);
+  border-radius: 999px;
+}
+
+/* ============================= */
+/* 🧩 COMPONENT UTILITIES */
+/* ============================= */
+
+/* Card */
+.card {
+  @apply bg-white dark:bg-gray-900 border rounded-xl shadow-sm;
+}
+
+/* Glass effect */
+.glass {
+  backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.6);
+}
+
+/* Container */
+.container-app {
+  @apply px-6 lg:px-8 max-w-7xl mx-auto;
+}
+
+/* Animations */
+.fade-in {
+  @apply animate-[fadeIn_0.4s_ease-in-out];
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
